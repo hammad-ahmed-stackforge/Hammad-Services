@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hammad Ahmed — Websites &amp; Automation Services</title>
+<meta name="description" content="Business websites, landing pages, e-commerce stores, AI &amp; WhatsApp chatbots, maintenance and programming help — transparent pricing, fast WhatsApp support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7;
+    --ink:#10231C;
+    --muted:#5B6B63;
+    --brand:#1F7A5C;
+    --brand-dark:#154F3C;
+    --brand-soft:#E7F1EC;
+    --accent:#FF8A3D;
+    --accent-dark:#E0692B;
+    --surface:#FFFFFF;
+    --border:#E4E7E1;
+    --display:'Space Grotesk',sans-serif;
+    --body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+    --maxw:1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-0.01em;color:var(--ink);}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--brand);
+  }
+
+  /* ===== Nav ===== */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,250,247,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:var(--maxw);margin:0 auto;
+  }
+  .brand-mark{
+    font-family:var(--mono);font-weight:600;font-size:18px;color:var(--ink);
+  }
+  .brand-mark span{color:var(--brand);}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{
+    font-size:15px;font-weight:500;color:var(--ink);
+    padding:6px 2px;border-bottom:2px solid transparent;
+    transition:border-color .2s;
+  }
+  .nav-links a:hover{border-color:var(--accent);}
+  .nav-cta{
+    display:flex;align-items:center;gap:8px;
+    background:var(--brand);color:#fff;
+    padding:10px 18px;border-radius:999px;
+    font-size:14px;font-weight:600;
+    transition:background .2s,transform .2s;
+  }
+  .nav-cta:hover{background:var(--brand-dark);transform:translateY(-1px);}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;padding:8px;}
+  .nav-toggle span{width:22px;height:2px;background:var(--ink);border-radius:2px;}
+  .mobile-menu{display:none;}
+
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .nav-toggle{display:flex;}
+    .mobile-menu.open{
+      display:flex;flex-direction:column;gap:4px;
+      padding:8px 24px 18px;border-top:1px solid var(--border);
+    }
+    .mobile-menu a{padding:12px 4px;font-size:15px;font-weight:500;border-bottom:1px solid var(--border);}
+  }
+
+  /* ===== Hero ===== */
+  .hero{padding:88px 0 64px;overflow:hidden;}
+  .hero-inner{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;
+  }
+  .hero h1{font-size:46px;line-height:1.08;margin:18px 0 20px;}
+  .hero h1 em{color:var(--brand);font-style:normal;}
+  .hero p.lead{font-size:17px;color:var(--muted);max-width:480px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:10px;
+    font-size:15px;font-weight:600;
+    transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .btn-primary{background:var(--accent);color:var(--ink);}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,138,61,0.3);}
+  .btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:#fff;}
+
+  .hero-visual{position:relative;display:flex;justify-content:center;}
+  .float-ticket{
+    width:240px;background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;padding:22px;transform:rotate(-6deg);
+    box-shadow:0 24px 48px rgba(16,35,28,0.12);
+    animation:settle .8s ease-out;
+  }
+  @keyframes settle{from{opacity:0;transform:rotate(-6deg) translateY(18px);}to{opacity:1;transform:rotate(-6deg) translateY(0);}}
+  .float-ticket .tag{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;letter-spacing:0.04em;}
+  .float-ticket h4{font-size:17px;margin:12px 0 6px;}
+  .float-ticket p{font-size:13px;color:var(--muted);margin-bottom:14px;}
+  .float-ticket .punch{height:1px;border-top:2px dashed var(--border);position:relative;margin:0 -22px 14px;}
+  .float-ticket .punch::before,.float-ticket .punch::after{content:'';position:absolute;top:-9px;width:18px;height:18px;background:var(--bg);border-radius:50%;}
+  .float-ticket .punch::before{left:-9px;}
+  .float-ticket .punch::after{right:-9px;}
+  .float-ticket .pr{font-family:var(--mono);font-weight:600;font-size:15px;color:var(--ink);}
+
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;}
+    .hero-visual{margin-top:8px;}
+  }
+
+  /* ===== Section shell ===== */
+  section{padding:72px 0;}
+  .section-head{max-width:580px;margin-bottom:44px;}
+  .section-head h2{font-size:32px;margin-top:10px;}
+  .section-head p{color:var(--muted);margin-top:12px;font-size:15.5px;}
+
+  /* ===== Services / tickets ===== */
+  .ticket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:920px){.ticket-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.ticket-grid{grid-template-columns:1fr;}}
+
+  .ticket{
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    padding:26px;display:flex;flex-direction:column;gap:12px;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .ticket:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(16,35,28,0.08);border-color:var(--brand);}
+  .ticket-cat{
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.06em;
+    color:var(--brand-dark);background:var(--brand-soft);
+    padding:4px 9px;border-radius:6px;display:inline-block;width:fit-content;
+  }
+  .ticket h3{font-size:19px;margin-top:2px;}
+  .ticket p.desc{font-size:14px;color:var(--muted);flex-grow:1;}
+  .punch{height:1px;border-top:2px dashed var(--border);position:relative;margin:2px -26px;}
+  .punch::before,.punch::after{content:'';position:absolute;top:-9px;width:18px;height:18px;background:var(--bg);border-radius:50%;}
+  .punch::before{left:-9px;}
+  .punch::after{right:-9px;}
+  .price-block{display:flex;flex-direction:column;gap:3px;}
+  .price-label{font-size:12px;color:var(--muted);}
+  .price-value{font-family:var(--mono);font-weight:600;font-size:16.5px;color:var(--ink);}
+  .price-addon{font-size:12.5px;color:var(--accent-dark);font-weight:500;}
+  .ticket-cta{
+    margin-top:6px;background:var(--ink);color:#fff;
+    padding:11px 16px;border-radius:9px;font-size:14px;font-weight:600;
+    text-align:center;transition:background .2s;
+  }
+  .ticket-cta:hover{background:var(--brand-dark);}
+
+  /* ===== Work ===== */
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  @media (max-width:760px){.work-grid{grid-template-columns:1fr;}}
+  .work-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    padding:28px;
+  }
+  .work-card .eyebrow{display:block;margin-bottom:10px;}
+  .work-card h3{font-size:20px;margin-bottom:8px;}
+  .work-card p{font-size:14.5px;color:var(--muted);margin-bottom:14px;}
+  .work-tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .work-tags span{
+    font-family:var(--mono);font-size:11.5px;background:var(--bg);
+    border:1px solid var(--border);padding:4px 9px;border-radius:6px;color:var(--muted);
+  }
+
+  /* ===== About / skills ===== */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--muted);font-size:15.5px;margin-bottom:14px;}
+  .skills-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+  .skills-chips span{
+    font-family:var(--mono);font-size:13px;font-weight:500;
+    background:var(--surface);border:1px solid var(--border);
+    padding:7px 13px;border-radius:8px;color:var(--ink);
+  }
+  .trust-list{display:flex;flex-direction:column;gap:16px;}
+  .trust-item{display:flex;gap:14px;align-items:flex-start;}
+  .trust-item .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:8px;flex-shrink:0;
+  }
+  .trust-item h4{font-size:15.5px;margin-bottom:3px;}
+  .trust-item p{font-size:14px;color:var(--muted);margin:0;}
+
+  /* ===== Contact ===== */
+  .contact-shell{
+    background:var(--ink);border-radius:24px;padding:48px;color:#fff;
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:44px;
+  }
+  @media (max-width:880px){.contact-shell{grid-template-columns:1fr;padding:32px 24px;}}
+  .contact-shell h2{color:#fff;font-size:28px;margin-bottom:14px;}
+  .contact-shell .eyebrow{color:var(--accent);}
+  .contact-shell p.lead{color:#C7D4CD;font-size:15px;margin-bottom:24px;}
+  .contact-direct{display:flex;flex-direction:column;gap:14px;}
+  .contact-direct a{
+    display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;color:#fff;
+    background:rgba(255,255,255,0.07);padding:12px 16px;border-radius:10px;
+    transition:background .2s;
+  }
+  .contact-direct a:hover{background:rgba(255,255,255,0.14);}
+
+  .form-grid{display:flex;flex-direction:column;gap:14px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:520px){.form-row{grid-template-columns:1fr;}}
+  label{font-size:12.5px;font-weight:600;color:#C7D4CD;margin-bottom:6px;display:block;}
+  input,select,textarea{
+    width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);
+    border-radius:9px;padding:11px 13px;color:#fff;font-family:var(--body);font-size:14.5px;
+  }
+  input::placeholder,textarea::placeholder{color:#7E9189;}
+  select option{color:#10231C;}
+  textarea{resize:vertical;min-height:90px;}
+  .form-submit{
+    margin-top:6px;background:var(--accent);color:var(--ink);
+    padding:13px 20px;border-radius:10px;font-weight:600;font-size:15px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .2s,transform .2s;
+  }
+  .form-submit:hover{background:#ffa15e;transform:translateY(-1px);}
+  .form-note{font-size:12.5px;color:#90A39A;margin-top:4px;}
+
+  /* ===== Footer ===== */
+  footer{padding:36px 0 48px;border-top:1px solid var(--border);}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-inner p{font-size:13.5px;color:var(--muted);}
+  .footer-links{display:flex;gap:18px;}
+  .footer-links a{font-size:13.5px;color:var(--muted);}
+  .footer-links a:hover{color:var(--brand);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand-mark">&lt;/<span>Hammad</span>&gt;</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/923021071813" target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Web Development &amp; Automation</span>
+      <h1>Websites and bots that<br>actually bring you <em>clients</em>.</h1>
+      <p class="lead">I build business websites, online stores, and AI/WhatsApp chatbots for local brands — clear pricing upfront, no surprises, support over WhatsApp.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#services">View Services</a>
+        <a class="btn btn-outline" href="https://wa.me/923021071813" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-ticket">
+        <span class="tag">AUTOMATION</span>
+        <h4>WhatsApp Chatbot</h4>
+        <p>Auto-replies &amp; lead capture, 24/7.</p>
+        <div class="punch"></div>
+        <span class="pr">PKR 4,000–14,000</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Pick what you need</h2>
+      <p>Every price is a real range, not a "contact for quote." Click any service to get a quote on WhatsApp.</p>
+    </div>
+
+    <div class="ticket-grid">
+
+      <div class="ticket">
+        <span class="ticket-cat">WEBSITE</span>
+        <h3>Business Website</h3>
+        <p class="desc">3–5 page website for your business — Home, About, Services, Gallery, Contact. Fully responsive and built to convert visitors into clients.</p>
+        <div class="punch"></div>
+        <div class="price-block">
+          <span class="price-label">Starting from</span>
+          <span class="price-value">PKR 10,000 – 22,000</span>
+          <span class="price-addon">+ PKR 3,800 with AI Chatbot</span>
+        </div>
+        <button class="ticket-cta" data-select="Business Website">Get Quote →</button>
+      </div>
+
+      <div class="ticket">
+        <span class="ticket-cat">WEBSITE</span>
+        <h3>Landing Page</h3>
+        <p class="desc">One focused page to promote a single product, service, or offer. Fast turnaround, built for quick conversions.</p>
+        <div class="punch"></div>
+        <div class="price-block">
+          <span class="price-label">Starting from</span>
+          <span class="price-value">PKR 3,000 – 8,000</span>
+          <span class="price-addon">+ PKR 2,800 with AI Chatbot</span>
+        </div>
+        <button class="ticket-cta" data-select="Landing Page">Get Quote →</button>
+      </div>
+
+      <div class="ticket">
+        <span class="ticket-cat">AUTOMATION</span>
+        <h3>AI / WhatsApp Chatbot</h3>
+        <p class="desc">An automated assistant that replies to customers, answers FAQs, and captures leads on your website or WhatsApp — even while you sleep.</p>
+        <div class="punch"></div>
+        <div class="price-block">
+          <span class="price-label">Starting from</span>
+          <span class="price-value">PKR 4,000 – 14,000</span>
+        </div>
+        <button class="ticket-cta" data-select="AI / WhatsApp Chatbot">Get Quote →</button>
+      </div>
+
+      <div class="ticket">
+        <span class="ticket-cat">WEBSITE</span>
+        <h3>E-commerce Website</h3>
+        <p class="desc">A full online store with product catalog, cart, and checkout — everything you need to start selling online.</p>
+        <div class="punch"></div>
+        <div class="price-block">
+          <span class="price-label">Starting from</span>
+          <span class="price-value">PKR 10,000 – 22,000</span>
+        </div>
+        <button class="ticket-cta" data-select="E-commerce Website">Get Quote →</button>
+      </div>
+
+      <div class="ticket">
+        <span class="ticket-cat">SUPPORT</span>
+        <h3>Maintenance &amp; Updates</h3>
+        <p class="desc">Ongoing support for an existing site — content updates, bug fixes, and small improvements whenever you need them.</p>
+        <div class="punch"></div>
+        <div class="price-block">
+          <span class="price-label">Starting from</span>
+          <span class="price-value">PKR 2,000 – 4,000</span>
+        </div>
+        <button class="ticket-cta" data-select="Maintenance & Updates">Get Quote →</button>
+      </div>
+
+      <div class="ticket">
+        <span class="ticket-cat">ACADEMIC</span>
+        <h3>Programming Help</h3>
+        <p class="desc">Guided help with coding assignments — Python, Java, C, C++, HTML/CSS/JS. Concept explanation, debugging, and working solutions.</p>
+        <div class="punch"></div>
+        <div class="price-block">
+          <span class="price-label">Starting from</span>
+          <span class="price-value">PKR 500 – 2,500</span>
+        </div>
+        <button class="ticket-cta" data-select="Programming Help">Get Quote →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Recent Work</span>
+      <h2>Live client projects</h2>
+    </div>
+    <div class="work-grid">
+      <div class="work-card">
+        <span class="eyebrow">Healthcare</span>
+        <h3>Zubairi Homoeo Clinic</h3>
+        <p>A clean landing page with real-time open/closed status, a WhatsApp contact widget, and an embedded map so patients can find and reach the clinic instantly.</p>
+        <div class="work-tags"><span>HTML/CSS/JS</span><span>WhatsApp Widget</span><span>OpenStreetMap</span></div>
+      </div>
+      <div class="work-card">
+        <span class="eyebrow">Product / E-commerce</span>
+        <h3>Azwar's Revitalizing Hair Oil</h3>
+        <p>A product page built to showcase and sell — image/video tab switcher, clear product details, and a layout focused on driving orders.</p>
+        <div class="work-tags"><span>Product Page</span><span>Media Tabs</span><span>Conversion-focused</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2 style="font-size:30px;margin:10px 0 16px;">Full-stack developer, direct support</h2>
+      <p>I work across the full stack — frontend, backend, and automation — so your website, store, or chatbot is built and maintained by one person who actually understands how it all connects.</p>
+      <p>No agencies, no middlemen. You message me directly on WhatsApp, I reply directly.</p>
+      <div class="skills-chips">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Java</span><span>C++</span><span>C</span>
+      </div>
+    </div>
+    <div class="trust-list">
+      <div class="trust-item">
+        <span class="dot"></span>
+        <div><h4>Transparent pricing</h4><p>Every service has a real price range shown upfront — no vague "contact for quote."</p></div>
+      </div>
+      <div class="trust-item">
+        <span class="dot"></span>
+        <div><h4>Fast WhatsApp support</h4><p>Quotes, updates, and revisions happen over WhatsApp — no waiting on email threads.</p></div>
+      </div>
+      <div class="trust-item">
+        <span class="dot"></span>
+        <div><h4>Built to last</h4><p>Clean, responsive code with maintenance plans available so your site keeps working.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-shell">
+      <div>
+        <span class="eyebrow">Get a Quote</span>
+        <h2>Let's build something</h2>
+        <p class="lead">Fill the form and it'll open WhatsApp with your details ready to send — or reach out directly below.</p>
+        <div class="contact-direct">
+          <a href="https://wa.me/923021071813" target="_blank" rel="noopener">📱 +92 302 1071813</a>
+          <a href="mailto:hammadahmed00321@gmail.com">✉️ hammadahmed00321@gmail.com</a>
+        </div>
+      </div>
+
+      <form class="form-grid" id="quoteForm">
+        <div class="form-row">
+          <div>
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Full name" required>
+          </div>
+          <div>
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="text" id="phone" placeholder="03xx-xxxxxxx" required>
+          </div>
+        </div>
+        <div>
+          <label for="service">Service</label>
+          <select id="service">
+            <option>Business Website</option>
+            <option>Landing Page</option>
+            <option>AI / WhatsApp Chatbot</option>
+            <option>E-commerce Website</option>
+            <option>Maintenance & Updates</option>
+            <option>Programming Help</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div>
+          <label for="details">Project Details</label>
+          <textarea id="details" placeholder="Tell me what you need, and your budget if you have one..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send via WhatsApp →</button>
+        <p class="form-note">Opens WhatsApp with your details pre-filled. Prefer email? Use the address on the left.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 Hammad Ahmed. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://wa.me/923021071813" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:hammadahmed00321@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Service ticket -> pre-select in form
+  const serviceSelect = document.getElementById('service');
+  document.querySelectorAll('[data-select]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const value = btn.getAttribute('data-select');
+      for (const opt of serviceSelect.options) {
+        if (opt.value === value) { serviceSelect.value = value; break; }
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('name').focus(), 500);
+    });
+  });
+
+  // Form submit -> build WhatsApp message
+  document.getElementById('quoteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const details = document.getElementById('details').value.trim();
+
+    let message = `Hi Hammad! I'd like a quote.\n\n`;
+    message += `Name: ${name}\n`;
+    message += `Phone: ${phone}\n`;
+    message += `Service: ${service}\n`;
+    if (details) message += `Details: ${details}\n`;
+
+    const url = `https://wa.me/923021071813?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  });
+</script>
+  <script src='https://cdn.jotfor.ms/agent/embedjs/019ed9da016772878bbf47c2b7bea71eb613/embed.js'>
+</script>
+
+</body>
+</html>
